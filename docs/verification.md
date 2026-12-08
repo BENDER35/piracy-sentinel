@@ -30,9 +30,9 @@ publicó los artefactos en:
 
 ```text
 bee4a2c7c6ded4d273d3a71d59efdc8ecb72cacd052fef90aae7edb1665ac5a0  piracy-sentinel-1.0.0-linux-x86_64
-98ca6d2cbb42a3079e6a190f84f4149f38672415488a1d62832a55af35007ce9  piracy-sentinel-1.0.0-macos-arm64
-705b7bf546687068c6da5083f1564fcaaa67e19d1ecfae1364c92b51ec3c3852  piracy-sentinel-1.0.0-windows-x86_64.exe
-ed8def083bdcce3358a420606ad895eb7f2bb87edfdd760eedff2ccc3874a25e  piracy_sentinel-1.0.0.pyz
+8e80f3c2b9d22571e9398e73298d29f5280609dc5dae16c05cd69d09ca339e61  piracy-sentinel-1.0.0-macos-arm64
+8c2d513d4b7d7354797898c640c5e30d9710f09b82e3260c4704153528a116c5  piracy-sentinel-1.0.0-windows-x86_64.exe
+6dac59fc049c80b66d382db795783552d5659ca520db14e7e182ce83c12de8fe  piracy_sentinel-1.0.0.pyz
 ```
 
 `sha256sum -c SHA256SUMS` devolvió `OK` para los cuatro artefactos.
@@ -47,8 +47,8 @@ ed8def083bdcce3358a420606ad895eb7f2bb87edfdd760eedff2ccc3874a25e  piracy_sentine
 Ambos remotos terminaron en el mismo commit:
 
 ```text
-github  73af80674a5a0e23c69751f3648d2adbbf2ece36
-gitlab  73af80674a5a0e23c69751f3648d2adbbf2ece36
+github  7bf905c2947a9bc673de31f0f0b05a379a712e86
+gitlab  7bf905c2947a9bc673de31f0f0b05a379a712e86
 ```
 
 La automatización activa se ejecuta cada 10 minutos:
