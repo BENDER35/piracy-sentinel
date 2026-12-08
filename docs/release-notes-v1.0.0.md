@@ -8,7 +8,7 @@ protecciones.
 
 | Artefacto | Plataforma |
 |---|---|
-| `piracy-sentinel-1.0.0-linux-x86_64` | Linux x86_64 |
+| `piracy-sentinel-1.0.0-linux-x86_64` | Linux x86_64 (x86-64 base, glibc 2.14+) |
 | `piracy-sentinel-1.0.0-windows-x86_64.exe` | Windows x86_64 |
 | `piracy-sentinel-1.0.0-macos-arm64` | macOS Apple Silicon |
 | `piracy_sentinel-1.0.0.pyz` | Cualquier SO con Python 3.8+ |
