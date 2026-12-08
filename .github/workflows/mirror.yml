@@ -1,0 +1,43 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-to-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GITLAB_URL: https://gitlab.com/BENDER_5000/piracy-sentinel.git
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+    steps:
+      - name: Check secret
+        if: ${{ env.GITLAB_TOKEN == '' }}
+        run: |
+          echo "::notice::GITLAB_TOKEN no configurado; se omite el espejo."
+          exit 0
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to GitLab (skip if already synced)
+        if: ${{ env.GITLAB_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          REMOTE="https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/piracy-sentinel.git"
+          git fetch --no-tags "$REMOTE" main || true
+          REMOTE_SHA="$(git ls-remote "$REMOTE" refs/heads/main | awk '{print $1}')"
+          if [ "$REMOTE_SHA" = "$GITHUB_SHA" ]; then
+            echo "GitLab ya está en $GITHUB_SHA; nada que hacer."
+            exit 0
+          fi
+          git push "$REMOTE" "HEAD:main"

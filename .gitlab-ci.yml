@@ -1,0 +1,33 @@
+stages:
+  - test
+  - mirror
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - python piracy_sentinel.py self-test
+    - python -m unittest discover -s tests -v
+
+# Espejo GitLab -> GitHub. Configure la variable CI/CD GITHUB_TOKEN
+# (token con permiso de escritura sobre el repositorio de GitHub) y
+# proteja la rama main.
+mirror-to-github:
+  stage: mirror
+  image: alpine:3.20
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $GITHUB_TOKEN'
+  before_script:
+    - apk add --no-cache git
+    - git config user.name "gitlab-mirror-bot"
+    - git config user.email "mirror@gitlab.com"
+  script:
+    - |
+      set -eu
+      REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/BENDER35/piracy-sentinel.git"
+      REMOTE_SHA="$(git ls-remote "$REMOTE" refs/heads/main | awk '{print $1}')"
+      if [ "$REMOTE_SHA" = "$CI_COMMIT_SHA" ]; then
+        echo "GitHub ya está en $CI_COMMIT_SHA; nada que hacer."
+        exit 0
+      fi
+      git push "$REMOTE" "HEAD:main"

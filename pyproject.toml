@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piracy-sentinel"
+version = "1.0.0"
+description = "Defensive detector of signs of software piracy and unauthorised downloads"
+readme = "README.en.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "BENDER35" }]
+keywords = ["audit", "compliance", "copyright", "piracy", "detection"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pyinstaller>=6.0"]
+
+[project.scripts]
+piracy-sentinel = "piracy_sentinel:main"
+
+[tool.setuptools]
+py-modules = ["piracy_sentinel"]

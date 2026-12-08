@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/*.spec
+*.spec
+
+# PyInstaller
+dist/
+build/piracy-sentinel-*/
+build/__pyinstaller/
+
+# Informes generados
+informe*.json
+informe*.csv
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

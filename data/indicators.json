@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "description": "Base de indicadores de Piracy Sentinel. Editable. Los dominios se usan sólo para bloquear/detectar, no para acceder.",
+  "keywords": {
+    "high": [
+      "keygen", "crack", "cracked", "warez", "nulled", "activador", "activación permanente",
+      "serial key", "licencia gratis", "pirated", "pirata", "software pirata",
+      "bypass licencia", "parche de licencia", "preactivado", "pre-activated"
+    ],
+    "medium": [
+      "repack", "precracked", "pre-cracked", "torrent", "serial", "loader", "no-dvd", "nodvd",
+      "portable full", "full version", "versión completa", "descarga directa", "all dlc",
+      "todos los dlc", "unlocked"
+    ],
+    "low": [
+      "gratis", "free download", "descargar gratis", "download free", "mega", "mediafire",
+      "drive.google", "magnet", "espanol", "castellano"
+    ]
+  },
+  "release_patterns": [
+    "(?i)\\bS\\d{1,2}E\\d{1,2}\\b",
+    "(?i)\\b(2160p|1080p|720p|480p)\\b.*\\b(x264|x265|h264|h265|hevc|av1)\\b",
+    "(?i)\\b(BDRip|BRRip|WEB-?DL|WEBRip|HDTS|HDCAM|DVDRip|REMUX|HDRip)\\b",
+    "(?i)\\b(x264|x265|HEVC|AAC|DTS|AC3)\\b[-.]\\w{2,}"
+  ],
+  "scene_groups": [
+    "RARBG", "YIFY", "YTS", "FGT", "FitGirl", "CODEX", "PLAZA", "SKIDROW",
+    "RELOADED", "EMPRESS", "DODI", "ElAmigos", "TENOKE", "RUNE", "FLT", "TiNYiSO",
+    "CPY", "PROPHET", "GOG", "KaOs", "DarckRepacks"
+  ],
+  "extensions": [".torrent", ".nzb", ".magnet", ".ed2k"],
+  "p2p_schemes": ["magnet:", "ed2k://", "gnutella:", "torrent:"],
+  "domains": [
+    "thepiratebay.org", "thepiratebay10.org", "1337x.to", "1337x.st", "rarbg.to",
+    "yts.mx", "yts.am", "eztv.re", "eztv.wf",
+    "fitgirl-repacks.site", "fitgirl-repacks.to", "dodi-repacks.site",
+    "steamunlocked.net", "steamunlocked.online", "igg-games.com", "oceanofgames.com",
+    "cracked-games.org", "gamepciso.com", "skidrowreloaded.com", "ovagames.com",
+    "elamigos.site", "elamigos-games.com", "worldsrc.org", "gamestorrents.com",
+    "getintopc.com", "filecr.com", "nulled.to", "cracked.to", "crackingcity.com",
+    "serialkey.net", "serialkeysfree.com", "keygenguru.com",
+    "libgen.is", "libgen.rs", "libgen.li", "z-lib.io", "zlibrary.to", "annas-archive.org",
+    "sci-hub.se", "sci-hub.st", "sci-hub.ru",
+    "vegamovies.com", "vegamovies.nl", "9xmovies.biz", "filmyzilla.com", "tamilrockers.ws",
+    "soap2day.to", "soap2day.rs", "primewire.li", "putlocker.vip",
+    "mp3download.to", "mp3juices.cc", "ytmp3.cc", "ssyoutube.com",
+    "rutracker.org", "nnmclub.to", "kickass.to", "katcr.co", "limetorrents.lol",
+    "torrentz2.eu", "zooqle.com", "magnetdl.com", "glodls.to", "torrentgalaxy.to"
+  ],
+  "content_markers": [
+    "magnet:?xt=urn:btih:",
+    "ed2k://|file|",
+    "urn:btih:"
+  ]
+}
