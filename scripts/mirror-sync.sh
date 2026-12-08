@@ -37,8 +37,8 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
   exit 1
 fi
 
-if [ -n "$(git status --porcelain)" ]; then
-  log "Hay cambios sin confirmar; se omite para no perder trabajo."
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  log "Hay cambios sin confirmar en ficheros rastreados; se omite para no perder trabajo."
   exit 3
 fi
 
