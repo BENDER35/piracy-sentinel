@@ -92,11 +92,13 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"; [ -z "$VERSION" ] && VERSION="1.0.0"
           find artifacts -type f -exec cp {} . \;
+          sha256sum piracy-sentinel-${VERSION}-* piracy_sentinel-${VERSION}.pyz > SHA256SUMS || true
           zip -r "piracy-sentinel-${VERSION}-release.zip" \
             piracy_sentinel.py data docs tests build scripts \
             README.md README.es.md README.en.md README.ast.md README.ca.md README.an.md \
             GUIA_DIDACTICA.es.md GUIA_DIDACTICA.en.md GUIA_DIDACTICA.ast.md \
-            GUIA_DIDACTICA.ca.md GUIA_DIDACTICA.an.md LICENSE pyproject.toml
+            GUIA_DIDACTICA.ca.md GUIA_DIDACTICA.an.md LICENSE pyproject.toml \
+            piracy-sentinel-${VERSION}-* piracy_sentinel-${VERSION}.pyz SHA256SUMS
           ls -lh
       - uses: softprops/action-gh-release@v2
         with:
@@ -106,4 +108,5 @@ jobs:
             piracy-sentinel-*-windows-*.exe
             piracy-sentinel-*-macos-*
             piracy_sentinel-*.pyz
+            SHA256SUMS
           generate_release_notes: true
