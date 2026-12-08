@@ -51,7 +51,7 @@ También puede descargar un ejecutable de la página de *releases*:
 |---|---|
 | Linux x86_64 | `piracy-sentinel-1.0.0-linux-x86_64` |
 | Windows x86_64 | `piracy-sentinel-1.0.0-windows-x86_64.exe` |
-| macOS Intel / Apple Silicon | `piracy-sentinel-1.0.0-macos-*` |
+| macOS Apple Silicon | `piracy-sentinel-1.0.0-macos-*` |
 | Cualquier SO con Python | `piracy_sentinel-1.0.0.pyz` |
 
 ## 3. Uso

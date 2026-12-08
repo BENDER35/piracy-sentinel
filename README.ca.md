@@ -51,7 +51,7 @@ A la pàgina de *releases* hi ha executables preparats:
 |---|---|
 | Linux x86_64 | `piracy-sentinel-1.0.0-linux-x86_64` |
 | Windows x86_64 | `piracy-sentinel-1.0.0-windows-x86_64.exe` |
-| macOS Intel / Apple Silicon | `piracy-sentinel-1.0.0-macos-*` |
+| macOS Apple Silicon | `piracy-sentinel-1.0.0-macos-*` |
 | Qualsevol SO amb Python | `piracy_sentinel-1.0.0.pyz` |
 
 ## 3. Ús
