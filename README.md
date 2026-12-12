@@ -43,3 +43,20 @@ automatización local programada. Consulte `README.es.md#mirror`.
 ## Licencia
 
 MIT © 2026 BENDER35. Véase [LICENSE](LICENSE).
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`piracy_sentinel.py`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/piracy-sentinel.cmd` / `windows/piracy-sentinel.ps1` | `powershell -ExecutionPolicy Bypass -File windows\piracy-sentinel.ps1 --list` · `windows\piracy-sentinel.cmd` |
+| Android (APK) | `android/piracy-sentinel.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/piracy-sentinel.sh` | `bash termux/piracy-sentinel.sh --install` · `bash termux/piracy-sentinel.sh --list` · `bash termux/piracy-sentinel.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/piracy-sentinel · GitLab: https://gitlab.com/BENDER_5000/piracy-sentinel
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
